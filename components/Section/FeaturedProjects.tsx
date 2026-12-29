@@ -112,7 +112,7 @@ const FeaturedProjects = () => {
               key="row"
               stagger={0.06}
               exit={{ opacity: 0, y: -12, transition: { duration: 0.2 } }}
-              className="flex flex-col gap-5"
+              className="flex flex-col gap-6 md:gap-8"
             >
               {projects.map((item, index) => (
                 <StaggerItem key={item.id} direction="up" distance={24}>

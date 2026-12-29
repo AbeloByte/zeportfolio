@@ -10,24 +10,47 @@ interface Props {
   index: number;
 }
 
-/** A project as a sketchbook page: number, title, note, tags, and a taped-in screenshot. */
+/**
+ * List view: a project as an open sketchbook spread. The screenshot is taped
+ * to one page, the notes are on the other, and the sides swap every row.
+ */
 const ProjectRow = ({ project, index }: Props) => {
+  const flipped = index % 2 === 1;
+
   return (
     <article
       data-robot-say={robotHint.project(project)}
-      className="group grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-5 gap-y-5 rounded-md border border-creamLine bg-[#FBF6EA] p-5 sm:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-x-8 md:p-7"
+      className={`group grid rounded-md border border-creamLine bg-[#FBF6EA] ${
+        flipped ? "md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]" : "md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]"
+      }`}
     >
-      {/* Number */}
-      <span aria-hidden className="self-start font-display text-5xl font-semibold leading-none text-dusk/25 md:text-6xl">
-        {String(index + 1).padStart(2, "0")}
-      </span>
+      {/* Screenshot page */}
+      <div className={`flex items-center p-5 pt-8 sm:p-8 lg:p-10 ${flipped ? "md:order-2" : ""}`}>
+        <TapedPhoto
+          src={project.image}
+          alt={`${project.title} screenshot`}
+          tilt={flipped ? 1.2 : -1.2}
+          aspect="aspect-[2/1]"
+          sizes="(min-width: 1280px) 660px, (min-width: 768px) 55vw, 90vw"
+          className="w-full transition-[rotate] duration-500 ease-out-expo group-hover:rotate-0!"
+        />
+      </div>
 
-      {/* Content */}
-      <div className="flex min-w-0 flex-col gap-3">
-        <h3 className="font-display text-3xl font-semibold leading-none text-dusk md:text-4xl">{project.title}</h3>
-        <p className="max-w-xl font-general-sans text-[15px] leading-relaxed text-dusk/75 line-clamp-2">
-          {project.description}
-        </p>
+      {/* Notes page, with the fold of the book along its inner edge */}
+      <div
+        className={`flex flex-col justify-center gap-4 border-dashed border-creamLine px-5 pb-7 sm:px-8 md:my-8 md:py-2 lg:px-10 ${
+          flipped ? "md:border-r" : "md:border-l"
+        }`}
+      >
+        <div>
+          <span aria-hidden className="block -rotate-2 font-script text-2xl leading-none text-dusk/65">
+            no. {index + 1}
+          </span>
+          <h3 className="mt-2 text-balance font-display text-4xl font-semibold leading-[0.95] text-dusk lg:text-5xl">
+            {project.title}
+          </h3>
+        </div>
+        <p className="font-general-sans text-[15px] leading-relaxed text-dusk/75 lg:text-base">{project.description}</p>
         <div className="flex flex-wrap gap-1.5">
           {project.tags.map((tag) => (
             <span key={tag} className="rounded-full border border-dusk/25 px-2.5 py-0.5 font-type text-xs text-dusk/80">
@@ -35,17 +58,8 @@ const ProjectRow = ({ project, index }: Props) => {
             </span>
           ))}
         </div>
-        <ProjectLinks project={project} />
+        <ProjectLinks project={project} prominent />
       </div>
-
-      {/* Taped-in screenshot */}
-      <TapedPhoto
-        src={project.image}
-        alt={`${project.title} screenshot`}
-        tilt={index % 2 === 0 ? 2 : -2}
-        sizes="240px"
-        className="col-span-2 mx-auto w-full max-w-[280px] sm:col-span-1 sm:w-48 md:w-60"
-      />
     </article>
   );
 };

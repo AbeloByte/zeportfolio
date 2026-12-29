@@ -31,12 +31,15 @@ export function TapedPhoto({
   alt,
   tilt = -2,
   sizes,
+  aspect = "aspect-[16/10]",
   className = "",
 }: {
   src: string | StaticImageData;
   alt: string;
   tilt?: number;
   sizes: string;
+  /** Tailwind aspect-ratio class for the picture. */
+  aspect?: string;
   className?: string;
 }) {
   return (
@@ -50,7 +53,7 @@ export function TapedPhoto({
         className="absolute -top-2.5 left-1/2 z-10 h-5 w-16 -translate-x-1/2 -rotate-3 border border-[#E2D3A8]/70 bg-[#F3E7C4]/85"
       />
       <div className="border border-creamLine bg-white p-1.5">
-        <div className="relative aspect-[16/10] overflow-hidden bg-[#EFE6D2]">
+        <div className={`relative overflow-hidden bg-[#EFE6D2] ${aspect}`}>
           <Image src={src} alt={alt} fill sizes={sizes} className="object-cover object-top" />
         </div>
       </div>

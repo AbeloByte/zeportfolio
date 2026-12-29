@@ -14,22 +14,22 @@ export const projects: Project[] = [
         id: 2,
         title: "Expense Scout Landing Page",
         description:
-            "built a landing page for Expense Scout, focusing on clear structure, readable layout, and a simple user journey.",
+            "Built a landing page for Expense Scout, focusing on clear structure, readable layout, and a simple user journey.",
         image: "/Projects/ExpenseScout.svg",
         tags: ["Next.js", "TypeScript", "Tailwind"],
         github: "https://github.com/AbeloByte/Expense-Tracker-Landing-Page",
         demo: "https://expense-tracker-landing-page.vercel.app/",
     },
-    {
-        id: 3,
-        title: "GMS",
-        description:
-            "Built a full-stack Garage Management System to digitize garage operations, reduce paperwork, and enable real-time service tracking.",
-        image: "/Projects/AbeGarage.png",
-        tags: ["React", "Node.js / Express", "Bootstrap"],
-        github: "https://github.com/AbeloByte/Garage-App",
-        // demo: "https://task-demo.com"
-    },
+    // {
+    //     id: 3,
+    //     title: "GMS",
+    //     description:
+    //         "Built a full-stack Garage Management System to digitize garage operations, reduce paperwork, and enable real-time service tracking.",
+    //     image: "/Projects/AbeGarage.png",
+    //     tags: ["React", "Node.js / Express", "Bootstrap"],
+    //     github: "https://github.com/AbeloByte/Garage-App",
+    //     // demo: "https://task-demo.com"
+    // },
     {
         id: 4,
         title: "Linkoch",
