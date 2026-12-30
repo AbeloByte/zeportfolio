@@ -45,7 +45,7 @@ export const projects: Project[] = [
         title: "FreeSpace",
         description:
             "A modern platform to manage gym members, attendance, subscriptions, and operations.",
-        image: "/Projects/freespace1.png",
+        image: "/Projects/freespace-light.webp",
         tags: ["Next.js", "TypeScript", "Tailwind", "Node.js / Express"],
         github: "https://github.com/AbeloByte/Hustle-Gym-Management",
         demo: "https://hustle-front.vercel.app/",
@@ -55,9 +55,20 @@ export const projects: Project[] = [
         title: "Leword",
         description:
             "Catch the words you meet in movies, shows, and books — and actually keep them.",
-        image: "/Projects/leword.png",
+        image: "/Projects/leword-home.webp",
         tags: ["Next.js", "TypeScript", "Tailwind"],
         github: "https://github.com/AbeloByte/Leword",
         demo: "https://leword-nu.vercel.app/",
+    },
+    {
+        id: 7,
+        title: "VisualCon",
+        description:
+            "A free visual course that explains how the web works through small 3D machines you can step through and take apart.",
+        image: "/Projects/visualcon-light.png",
+        tags: ["Next.js", "Tailwind"],
+        github: "https://github.com/AbeloByte/VisualCon",
+        demo: "https://learn-visually-taupe.vercel.app/",
+        inProgress: true,
     },
 ];

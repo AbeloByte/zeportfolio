@@ -7,8 +7,9 @@ export interface Project {
   description: string;
   image: string;
   tags: TechStack[];  // An array of our allowed skills
-  github: string;
+  github?: string;    // Optional: leave out when the code isn't public
   demo?: string;      // Optional: not every project has a live link yet
+  inProgress?: boolean; // Shows an "In progress" label next to the title
 }
 
 export interface Experience {
