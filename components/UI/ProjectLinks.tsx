@@ -10,18 +10,23 @@ const Arrow = () => (
   </svg>
 );
 
-/** "Code / Live" small-caps links under a project. */
+/** "Live / Code" links under a project. */
 export default function ProjectLinks({ project }: { project: Project }) {
+  const code = (
+    <a href={project.github} target="_blank" rel="noopener noreferrer" className={linkClass} aria-label={`${project.title} source code on GitHub`}>
+      Code <Arrow />
+    </a>
+  );
+  const live = project.demo && (
+    <a href={project.demo} target="_blank" rel="noopener noreferrer" className={linkClass} aria-label={`${project.title} live demo`}>
+      Live <Arrow />
+    </a>
+  );
+
   return (
     <div className="mt-1 flex items-center gap-5">
-      <a href={project.github} target="_blank" rel="noopener noreferrer" className={linkClass} aria-label={`${project.title} source code on GitHub`}>
-        Code <Arrow />
-      </a>
-      {project.demo && (
-        <a href={project.demo} target="_blank" rel="noopener noreferrer" className={linkClass} aria-label={`${project.title} live demo`}>
-          Live <Arrow />
-        </a>
-      )}
+      {live}
+      {code}
     </div>
   );
 }
