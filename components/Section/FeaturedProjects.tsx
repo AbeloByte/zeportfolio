@@ -15,8 +15,8 @@ import projectsRobot from "@/public/images/projects-robot.png";
 /* ────────────────────────────────────────────────
    Projects — storybook vibe.
    Pale sky paper, the robot inspecting the work
-   with a magnifying glass, and each project as a
-   sketchbook page with a taped-in screenshot.
+   with a magnifying glass, and the projects as a
+   plain list or grid lying flat on the page.
    ──────────────────────────────────────────────── */
 
 const views = [
@@ -99,11 +99,11 @@ const FeaturedProjects = () => {
               key="grid"
               stagger={0.08}
               exit={{ opacity: 0, y: -12, transition: { duration: 0.2 } }}
-              className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+              className="grid max-w-4xl grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2"
             >
-              {projects.map((item, index) => (
+              {projects.map((item) => (
                 <StaggerItem key={item.id} className="h-full">
-                  <ProjectCard project={item} index={index} />
+                  <ProjectCard project={item} />
                 </StaggerItem>
               ))}
             </Stagger>
@@ -112,11 +112,11 @@ const FeaturedProjects = () => {
               key="row"
               stagger={0.06}
               exit={{ opacity: 0, y: -12, transition: { duration: 0.2 } }}
-              className="flex flex-col gap-6 md:gap-8"
+              className="max-w-5xl divide-y divide-dusk/15 border-y border-dusk/15"
             >
-              {projects.map((item, index) => (
+              {projects.map((item) => (
                 <StaggerItem key={item.id} direction="up" distance={24}>
-                  <ProjectRow project={item} index={index} />
+                  <ProjectRow project={item} />
                 </StaggerItem>
               ))}
             </Stagger>

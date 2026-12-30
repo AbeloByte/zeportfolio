@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import { Space_Grotesk, Sofia_Sans_Extra_Condensed, Caveat, Courier_Prime } from "next/font/google";
 
 const generalSans = localFont({
   src: [
@@ -12,29 +11,33 @@ const generalSans = localFont({
   variable: '--font-general-sans',
 });
 
-export const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
+// These come from Google Fonts but live in ./fonts, so dev and build never
+// depend on Google's servers (their URLs can break next/font/google).
+const spaceGrotesk = localFont({
+  src: "./fonts/SpaceGrotesk-Variable.woff2",
+  weight: "400 700",
   display: "swap",
   variable: "--font-space-grotesk",
 });
 
 // Storybook hero: tall condensed headline, handwritten notes, typewriter labels.
-const display = Sofia_Sans_Extra_Condensed({
-  subsets: ["latin"],
-  weight: ["600", "700"],
+const display = localFont({
+  src: "./fonts/SofiaSansExtraCondensed-Variable.woff2",
+  weight: "600 700",
   display: "swap",
   variable: "--font-display-src",
 });
-const script = Caveat({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const script = localFont({
+  src: "./fonts/Caveat-Variable.woff2",
+  weight: "400 500",
   display: "swap",
   variable: "--font-script-src",
 });
-const typewriter = Courier_Prime({
-  subsets: ["latin"],
-  weight: ["400", "700"],
+const typewriter = localFont({
+  src: [
+    { path: "./fonts/CourierPrime-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/CourierPrime-Bold.woff2", weight: "700", style: "normal" },
+  ],
   display: "swap",
   variable: "--font-type-src",
 });

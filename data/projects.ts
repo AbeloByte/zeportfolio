@@ -15,7 +15,7 @@ export const projects: Project[] = [
         title: "Expense Scout Landing Page",
         description:
             "Built a landing page for Expense Scout, focusing on clear structure, readable layout, and a simple user journey.",
-        image: "/Projects/ExpenseScout.svg",
+        image: "/Projects/expense-scout-home.png",
         tags: ["Next.js", "TypeScript", "Tailwind"],
         github: "https://github.com/AbeloByte/Expense-Tracker-Landing-Page",
         demo: "https://expense-tracker-landing-page.vercel.app/",
@@ -35,7 +35,7 @@ export const projects: Project[] = [
         title: "Linkoch",
         description:
             "The easiest way to find and save the best websites on the internet. Keep all your favorite links in one place and access them from any device.",
-        image: "/Projects/Linkooch.png",
+        image: "/Projects/linkoch-home.png",
         tags: ["Next.js", "TypeScript", "Tailwind", "Convex"],
         github: "https://github.com/AbeloByte/Linkoch",
         demo: "https://linkoch.vercel.app/",
