@@ -5,6 +5,7 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import ProjectCard from "../UI/ProjectCard";
 import ProjectRow from "../UI/ProjectRow";
+import GiftSites from "../UI/GiftSites";
 import { ComingSoonCard, ComingSoonRow } from "../UI/ComingSoon";
 import { projects } from "@/data/projects";
 import Container from "../layout/Container";
@@ -116,7 +117,7 @@ const FeaturedProjects = () => {
               key="row"
               stagger={0.06}
               exit={{ opacity: 0, y: -12, transition: { duration: 0.2 } }}
-              className="max-w-5xl divide-y divide-dusk/15 border-y border-dusk/15"
+              className="max-w-5xl divide-y divide-dusk/15 border-t border-dusk/15"
             >
               {projects.map((item) => (
                 <StaggerItem key={item.id} direction="up" distance={24}>
@@ -129,6 +130,10 @@ const FeaturedProjects = () => {
             </Stagger>
           )}
         </AnimatePresence>
+
+        <Reveal>
+          <GiftSites />
+        </Reveal>
       </Container>
     </section>
   );

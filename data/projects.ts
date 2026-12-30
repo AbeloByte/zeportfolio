@@ -1,4 +1,4 @@
-import { Project } from "@/types";
+import { GiftSite, Project } from "@/types";
 
 export const projects: Project[] = [
     //   {
@@ -70,5 +70,21 @@ export const projects: Project[] = [
         github: "https://github.com/AbeloByte/VisualCon",
         demo: "https://learn-visually-taupe.vercel.app/",
         inProgress: true,
+    },
+];
+
+/** One travel-site design, made as a gift for two creators. */
+export const giftSites: GiftSite[] = [
+    {
+        title: "Abel Birhanu",
+        description: "Travel vlogs and daily news in Amharic, with a story for every country on the map.",
+        image: "/Projects/abel-birhanu.webp",
+        demo: "https://abel-birhanu.pro.et/",
+    },
+    {
+        title: "Jahnny",
+        description: "Travel and everyday vlogs in Amharic. Pick a country on the map to watch what was filmed there.",
+        image: "/Projects/jahnny-map.webp",
+        demo: "https://jahnny-vlog.vercel.app/",
     },
 ];

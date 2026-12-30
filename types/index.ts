@@ -12,6 +12,9 @@ export interface Project {
   inProgress?: boolean; // Shows an "In progress" label next to the title
 }
 
+/** A site made for someone as a gift. */
+export type GiftSite = Pick<Project, "title" | "description" | "image" | "demo">;
+
 export interface Experience {
   id: number;
   dateRange: string;
