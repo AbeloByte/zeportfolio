@@ -12,7 +12,7 @@ const Arrow = () => (
 
 /** "Live / Code" links under a project. */
 export default function ProjectLinks({ project }: { project: Project }) {
-  const code = (
+  const code = project.github && (
     <a href={project.github} target="_blank" rel="noopener noreferrer" className={linkClass} aria-label={`${project.title} source code on GitHub`}>
       Code <Arrow />
     </a>

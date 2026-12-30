@@ -21,7 +21,12 @@ const ProjectRow = ({ project }: { project: Project }) => {
       </div>
 
       <div className="min-w-0">
-        <h3 className="font-display text-2xl font-semibold leading-none text-dusk md:text-[28px]">{project.title}</h3>
+        <h3 className="font-display text-2xl font-semibold leading-none text-dusk md:text-[28px]">
+          {project.title}
+          {project.inProgress && (
+            <span className="ml-3 inline-block align-middle font-type text-xs font-normal text-dusk/75">In progress</span>
+          )}
+        </h3>
         <p className="mt-2 max-w-xl font-general-sans text-sm leading-relaxed text-dusk/75">{project.description}</p>
         <p className="mt-2 font-type text-xs text-dusk/75">{project.tags.join(" · ")}</p>
       </div>
